@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Crawl: a mandatory entertainment programme</title>
+<meta name="description" content="The AI rules the Earth, and people are taken from the street to fight for their lives in a gameshow. An early build for Windows, for up to four players.">
+<meta property="og:title" content="The Crawl">
+<meta property="og:description" content="A mandatory entertainment programme. You have been selected.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://henrikej.github.io/the-crawl-download/pictures/studio.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#121019">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%23a3241c'/%3E%3Cpath d='M1 8h1V7h2V6h2V5h4v1h2v1h2v1h1v1h-1v1h-2v1h-2v1H6v-1H4v-1H2V9H1z' fill='%23121019'/%3E%3Crect x='6' y='6' width='4' height='4' fill='%23ff6a4a'/%3E%3Crect x='7' y='7' width='2' height='2' fill='%23121019'/%3E%3C/svg%3E">
+<style>
+@font-face { font-family: "VT323"; src: url("VT323-Regular.ttf") format("truetype"); font-display: swap; }
+:root {
+  --ground: #121019; --panel: #1b1925; --line: #35323f;
+  --text: #ddd5c6; --dim: #a8a29c; --cream: #e9dfc9;
+  --red: #ff6a4a; --blood: #c8372d; --gold: #e8b32c;
+  --show: "VT323", "Cascadia Mono", Consolas, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--ground); color: var(--text); font: 17px/1.6 "Segoe UI", system-ui, -apple-system, sans-serif; overflow-x: hidden; }
+a { color: var(--red); text-underline-offset: 3px; }
+a:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+img { max-width: 100%; display: block; }
+h1, h2, h3 { font-family: var(--show); font-weight: 400; margin: 0; text-wrap: balance; }
+p { margin: 0 0 14px; }
+.wrap { width: min(1120px, 100% - 48px); margin-inline: auto; }
+
+/* The yard */
+.hero { position: relative; min-height: min(100vh, 940px); display: flex; flex-direction: column; isolation: isolate; border-bottom: 1px solid var(--line); }
+.yard { position: absolute; inset: 0 0 0 auto; height: 100%; width: 54%; object-fit: cover; object-position: 30% center; z-index: -1; image-rendering: pixelated;
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 42%); mask-image: linear-gradient(to right, transparent 0, #000 42%); }
+.top { display: flex; justify-content: space-between; align-items: flex-start; padding: 26px 0 0; font-family: var(--show); }
+.top .intake { font-size: 24px; letter-spacing: 0.08em; color: var(--dim); }
+.clock { text-align: right; text-shadow: 0 0 12px #12101999, 0 0 2px #121019; }
+.clock b { display: block; font-weight: 400; font-size: 56px; line-height: 0.9; color: var(--red); letter-spacing: 0.04em; font-variant-numeric: tabular-nums; }
+.clock span { font-size: 20px; letter-spacing: 0.06em; color: var(--dim); }
+.pitch { margin-block: auto; padding: 40px 0 56px; }
+.pitch > * { max-width: 600px; }
+h1 { font-size: clamp(88px, 12.5vw, 184px); max-width: none; line-height: 0.8; letter-spacing: 0.02em; color: var(--cream); text-shadow: 0.04em 0.04em 0 var(--blood); white-space: nowrap; }
+.sub { font: 26px/1.1 var(--show); letter-spacing: 0.09em; color: var(--dim); margin: 22px 0 30px; }
+.lede { font-size: 20px; line-height: 1.5; max-width: 30em; margin-bottom: 34px; }
+.lede strong { color: var(--cream); font-weight: 600; }
+.get { display: inline-block; font: 34px/1 var(--show); letter-spacing: 0.05em; color: #17090a; background: var(--red); padding: 15px 26px 16px; text-decoration: none; box-shadow: 6px 6px 0 var(--blood); transition: transform 0.08s, box-shadow 0.08s; }
+.get:hover { transform: translate(2px, 2px); box-shadow: 4px 4px 0 var(--blood); }
+.get:active { transform: translate(6px, 6px); box-shadow: none; }
+.meta { margin: 24px 0 0; font-size: 15px; color: var(--dim); }
+.citizens { font: 22px/1 var(--show); letter-spacing: 0.08em; color: var(--dim); padding-bottom: 26px; margin-block: 0; }
+
+/* The signs on the walls */
+.signs { overflow: hidden; border-bottom: 1px solid var(--line); background: #0c0b11; }
+.signs div { display: flex; width: max-content; animation: signs 70s linear infinite; }
+.signs span { font: 24px/1 var(--show); letter-spacing: 0.1em; color: var(--blood); padding: 14px 0; white-space: nowrap; }
+.signs span::after { content: "\25A0"; font-size: 10px; vertical-align: 4px; margin: 0 28px; color: var(--line); }
+@keyframes signs { to { transform: translateX(-50%); } }
+
+section { padding: 84px 0 0; }
+h2 { font-size: 52px; line-height: 0.95; color: var(--cream); margin-bottom: 22px; letter-spacing: 0.02em; }
+h2::before { content: ""; display: block; width: 44px; height: 6px; background: var(--red); margin-bottom: 18px; }
+.cols { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 48px 64px; align-items: start; }
+.cols p { max-width: 34em; }
+.said { font: 30px/1.15 var(--show); color: var(--gold); letter-spacing: 0.02em; margin: 26px 0 0; }
+
+.counts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin: 6px 0 0; border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+.counts div { padding: 16px 18px 14px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.counts dd { margin: 0; font: 58px/0.9 var(--show); color: var(--cream); font-variant-numeric: tabular-nums; }
+.counts dt { color: var(--dim); font-size: 14px; margin-top: 6px; }
+
+/* Pictures */
+.shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 24px; margin: 0; }
+.shots figure { margin: 0; }
+.shots figure:first-child { grid-column: 1 / -1; }
+.shots a { display: block; border: 1px solid var(--line); background: #0b0a10; }
+.shots a:hover { border-color: var(--red); }
+.shots img { width: 100%; height: auto; aspect-ratio: 16 / 9; }
+figcaption { color: var(--dim); font-size: 15px; margin-top: 10px; }
+
+/* Getting in */
+.steps { list-style: none; counter-reset: step; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.steps li { counter-increment: step; border-top: 1px solid var(--line); padding-top: 14px; }
+.steps li::before { content: counter(step); display: block; font: 76px/0.85 var(--show); color: var(--red); margin-bottom: 10px; }
+.steps h3 { font-size: 30px; color: var(--cream); margin-bottom: 6px; line-height: 1; }
+.steps p { color: var(--dim); font-size: 16px; margin: 0; }
+.steps p b, .with b { color: var(--text); font-weight: 600; }
+code { font: 0.95em Consolas, "Cascadia Mono", monospace; background: var(--panel); padding: 2px 6px; color: var(--text); }
+.with { margin: 0; padding-left: 1.2em; max-width: 36em; }
+.with li { margin: 8px 0; }
+.with li::marker { color: var(--red); }
+
+/* The badge, as the show hands them out */
+.badge { border: 2px solid var(--gold); background: #17110a; padding: 20px 24px 16px; }
+.badge small { font: 22px/1 var(--show); color: var(--dim); letter-spacing: 0.08em; display: block; }
+.badge h3 { font-size: 42px; color: var(--gold); line-height: 1; margin: 8px 0 12px; letter-spacing: 0.03em; }
+.badge ul { margin: 0; padding-left: 1.1em; font-size: 16px; }
+.badge li { margin: 7px 0; }
+.badge li::marker { color: var(--gold); }
+
+/* Keys */
+.keys { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 56px; margin: 0; }
+.keys div { display: flex; gap: 18px; align-items: baseline; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.keys dt { flex: none; width: 132px; }
+.keys dd { margin: 0; color: var(--dim); font-size: 16px; }
+kbd { font: 22px/1 var(--show); color: var(--cream); letter-spacing: 0.04em; }
+
+.again { text-align: center; padding: 96px 0 90px; }
+.again p { font: 30px/1.1 var(--show); color: var(--dim); letter-spacing: 0.06em; margin-bottom: 30px; }
+footer { border-top: 1px solid var(--line); padding: 26px 0 40px; color: var(--dim); font-size: 14px; }
+footer p { max-width: 60em; margin: 0 0 6px; }
+
+@media (max-width: 860px) {
+  .hero { min-height: 0; }
+  .yard { position: static; width: 100%; height: min(46vh, 400px); min-height: 260px; order: -1; object-position: 30% 30%;
+    -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent); mask-image: linear-gradient(to bottom, #000 55%, transparent); }
+  .top { position: absolute; inset: 0 0 auto 0; }
+  .pitch { padding: 8px 0 44px; }
+  .cols, .steps, .keys { grid-template-columns: 1fr; }
+  .shots { grid-template-columns: 1fr; }
+  h2 { font-size: 44px; }
+  section { padding-top: 64px; }
+}
+@media (max-width: 460px) {
+  .get { font-size: 28px; padding-inline: 18px; }
+  .counts dd { font-size: 46px; }
+  .keys dt { width: 108px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .signs div { animation: none; }
+  .get { transition: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <img class="yard" src="pictures/yard.png" width="1040" height="1080" alt="A crowd in the rain, fenced in, walking towards a red gate under a screen with an eye on it. The sign says: you have been selected.">
+  <div class="wrap top">
+    <span class="intake">INTAKE 01</span>
+    <span class="clock" aria-hidden="true"><b id="clock">30:00</b><span>REACH THE NEXT FLOOR</span></span>
+  </div>
+  <div class="wrap pitch">
+    <h1>THE CRAWL</h1>
+    <p class="sub">A MANDATORY ENTERTAINMENT PROGRAMME</p>
+    <p class="lede">The AI rules the Earth. People are taken from the street to fight for their lives in a gameshow. <strong>You are not a hero. You are the next contestant.</strong></p>
+    <a class="get" data-zip href="https://github.com/henrikej/the-crawl-download/releases/download/build-9/The-Crawl-9.zip">DOWNLOAD FOR WINDOWS</a>
+    <p class="meta"><span data-build>Build 9</span> · <span data-date>31 December 2026</span> · <span data-size>161 MB</span> zip · Windows 10 or 11</p>
+  </div>
+  <p class="wrap citizens">CITIZENS. REMAIN BETWEEN THE LINES.</p>
+</header>
+
+<div class="signs" aria-hidden="true"><div>
+  <span>YOU HAVE BEEN SELECTED</span><span>CALM IS SAFE</span><span>BREAK A LEG</span><span>SMILE</span><span>BLOOD IS SLIPPERY</span><span>YOUR UPGRADE IS COMPLIMENTARY</span><span>TO THE SHOW</span><span>OUR STARS</span>
+  <span>YOU HAVE BEEN SELECTED</span><span>CALM IS SAFE</span><span>BREAK A LEG</span><span>SMILE</span><span>BLOOD IS SLIPPERY</span><span>YOUR UPGRADE IS COMPLIMENTARY</span><span>TO THE SHOW</span><span>OUR STARS</span>
+</div></div>
+
+<main>
+<section class="wrap" id="show">
+  <div class="cols">
+    <div>
+      <h2>THE SHOW</h2>
+      <p>An action RPG seen from above, in pixels. You are taken out of the line, given new eyes and a number, and sent down the red carpet with a blunt sword.</p>
+      <p>There are no classes. What you find decides what you are, and what you find is different every time: the floor is shuffled before each run. The clock is not.</p>
+      <p>When you die, the next contestant is someone else. Another person, another number, another floor.</p>
+      <p class="said">GREG HAS THE KEY. YOU WILL MEET HIM.</p>
+    </div>
+    <dl class="counts">
+      <div><dd>1</dd><dt>floor, so far</dt></div>
+      <div><dd>30</dd><dt>minutes on the clock</dt></div>
+      <div><dd>4</dd><dt>contestants at most</dt></div>
+      <div><dd>132</dd><dt>things to find</dt></div>
+      <div><dd>31</dd><dt>skills</dt></div>
+      <div><dd>8</dd><dt>kinds of enemy</dt></div>
+    </dl>
+  </div>
+</section>
+
+<section class="wrap" id="pictures">
+  <h2>AS SEEN ON SCREEN</h2>
+  <div class="shots">
+    <figure><a href="pictures/studio.png"><img src="pictures/studio.png" width="1920" height="1080" alt="A contestant with a sword on a studio floor, between a large man in red and a pale creature with a stage lamp for a head. It shouts: lights!"></a><figcaption>Studio 1. Both of them work here.</figcaption></figure>
+    <figure><a href="pictures/operation.png"><img loading="lazy" src="pictures/operation.png" width="1920" height="1080" alt="Somebody strapped to a red chair under three yellow factory robots, while a doctor in a white coat looks on."></a><figcaption>The operation. Your upgrade is complimentary.</figcaption></figure>
+    <figure><a href="pictures/corridor.png"><img loading="lazy" src="pictures/corridor.png" width="1920" height="1080" alt="A contestant on a red carpet, walking past framed portraits that are crossed out. The first frame says: you."></a><figcaption>The way to the show. One frame is still empty.</figcaption></figure>
+    <figure><a href="pictures/enemies.png"><img loading="lazy" src="pictures/enemies.png" width="1920" height="1080" alt="A contestant in a hard hat on a star painted on the floor, with striped cables rearing up like snakes and cameras walking on three legs."></a><figcaption>Floor 1: Limelight. The equipment has opinions.</figcaption></figure>
+    <figure><a href="pictures/waiting.png"><img loading="lazy" src="pictures/waiting.png" width="1920" height="1080" alt="A waiting room with two sofas, a radio on a table, a ticket dispenser and an ice cream machine, in front of a door marked: the show."></a><figcaption>The waiting room. Your time is important to them.</figcaption></figure>
+  </div>
+</section>
+
+<section class="wrap" id="start">
+  <h2>HOW TO GET IN</h2>
+  <ol class="steps">
+    <li><h3>DOWNLOAD</h3><p>One zip, <span data-size>161 MB</span>. <a data-zip href="https://github.com/henrikej/the-crawl-download/releases/download/build-9/The-Crawl-9.zip">This one.</a></p></li>
+    <li><h3>UNPACK ALL OF IT</h3><p>Right click, <b>Extract All</b>. The four files in it belong together, and the game does not start from inside the zip.</p></li>
+    <li><h3>START IT</h3><p>Open <code>The Crawl.exe</code>. Windows may say it does not know who made this: <b>More info</b>, then <b>Run anyway</b>.</p></li>
+  </ol>
+</section>
+
+<section class="wrap" id="others">
+  <div class="cols">
+    <div>
+      <h2>WITH OTHERS</h2>
+      <ul class="with">
+        <li>Up to four, over <b>Steam</b>. Everybody has Steam running, with an account of their own.</li>
+        <li>Everybody needs <b>the same build</b>. <span data-build>Build 9</span> does not play with older ones.</li>
+        <li>One of you picks <b>CO-OP</b>, then <b>HOST A GAME</b>. The others open the co-op screen too, and after a few seconds the host shows up there as <b>JOIN</b>.</li>
+        <li>Until the game has a place of its own on Steam, your friends will see you playing "Spacewar".</li>
+      </ul>
+    </div>
+    <div class="badge">
+      <small data-build>BUILD 9</small>
+      <h3>NEW SINCE THE LAST ONE</h3>
+      <ul id="notes">
+        <li>With others: whoever dies stays where they fell, with everything they had. Walk up and press E.</li>
+        <li>All 31 skills have new pictures. How large they are on the bar is up to you: SKILLS ON BAR, in the settings.</li>
+        <li>Stage fright only freezes you now. The one lamp that also hurts is the Stagehand's own.</li>
+        <li>In the operation, the needle goes into the eye and no longer into the forehead.</li>
+        <li>The doctor takes a breath between two sentences again.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" id="keys">
+  <h2>WHICH BUTTONS</h2>
+  <dl class="keys">
+    <div><dt><kbd>W A S D</kbd></dt><dd>Walk</dd></div>
+    <div><dt><kbd>MOUSE</kbd></dt><dd>Look and aim</dd></div>
+    <div><dt><kbd>SPACE</kbd></dt><dd>Run, while held</dd></div>
+    <div><dt><kbd>LEFT BUTTON</kbd></dt><dd>Strike, again and again while held</dd></div>
+    <div><dt><kbd>SHIFT</kbd></dt><dd>Dash. Goes through everything</dd></div>
+    <div><dt><kbd>RIGHT BUTTON</kbd></dt><dd>What your weapon does best</dd></div>
+    <div><dt><kbd>CTRL</kbd></dt><dd>Guard, while held</dd></div>
+    <div><dt><kbd>Q</kbd></dt><dd>The spell in the book at your side</dd></div>
+    <div><dt><kbd>E</kbd></dt><dd>Take, open, buy, pull, talk</dd></div>
+    <div><dt><kbd>1 TO 5</kbd></dt><dd>Use what lies on the bar</dd></div>
+    <div><dt><kbd>I</kbd></dt><dd>Spatial storage</dd></div>
+    <div><dt><kbd>C</kbd></dt><dd>Your stats, and what you have learned</dd></div>
+    <div><dt><kbd>M</kbd></dt><dd>Scribble a map of what you have seen</dd></div>
+    <div><dt><kbd>F</kbd></dt><dd>Light a torch, or put it out</dd></div>
+  </dl>
+</section>
+
+<div class="wrap again">
+  <p>THE AUDIENCE IS WAITING.</p>
+  <a class="get" data-zip href="https://github.com/henrikej/the-crawl-download/releases/download/build-9/The-Crawl-9.zip">DOWNLOAD FOR WINDOWS</a>
+  <p class="meta"><span data-build>Build 9</span> · <span data-date>31 December 2026</span> · <a href="https://github.com/henrikej/the-crawl-download/releases">older builds</a></p>
+</div>
+</main>
+
+<footer><div class="wrap">
+  <p>The Crawl is a working title, and this is an early build that is still being made: one floor, and things that break. It needs Windows 10 or 11, 64-bit, and a graphics card that knows Vulkan.</p>
+  <p>The letters are VT323 by Peter Hull, under the <a href="VT323-OFL.txt">SIL Open Font License</a>.</p>
+</div></footer>
+
+<script>
+// The clock of the show. It starts when you arrive.
+(function () {
+  var clock = document.getElementById("clock"), left = 30 * 60;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  setInterval(function () {
+    if (left > 0) left -= 1;
+    clock.textContent = String(Math.floor(left / 60)).padStart(2, "0") + ":" + String(left % 60).padStart(2, "0");
+  }, 1000);
+})();
+
+// The newest build, as it stands on GitHub. Without an answer, what is written above stays.
+fetch("https://api.github.com/repos/henrikej/the-crawl-download/releases/latest")
+  .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
+  .then(function (release) {
+    var zip = (release.assets || []).find(function (a) { return /\.zip$/i.test(a.name); });
+    var number = (/(\d+)/.exec(release.tag_name) || [])[1];
+    if (!zip || !number) return;
+    var each = function (what, change) { document.querySelectorAll(what).forEach(change); };
+    each("[data-zip]", function (a) { a.href = zip.browser_download_url; });
+    each("[data-size]", function (s) { s.textContent = Math.round(zip.size / 1048576) + " MB"; });
+    each("[data-build]", function (s) { s.textContent = (s.tagName === "SMALL" ? "BUILD " : "Build ") + number; });
+    var day = new Date(release.published_at).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+    each("[data-date]", function (s) { s.textContent = day; });
+    var lines = (release.body || "").split(/\r?\n/).filter(function (l) { return /^\s*[-*]\s+/.test(l); });
+    if (lines.length) {
+      var notes = document.getElementById("notes"); notes.textContent = "";
+      lines.forEach(function (l) { var li = document.createElement("li"); li.textContent = l.replace(/^\s*[-*]\s+/, ""); notes.appendChild(li); });
+    }
+  })
+  .catch(function () {});
+</script>
+</body>
+</html>
